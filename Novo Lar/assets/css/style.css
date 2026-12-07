@@ -303,6 +303,13 @@ a    { text-decoration: none; color: inherit; }
   color: var(--text);                /* texto escuro, sublinhado amarelo */
   border-bottom-color: var(--green); /* amarelo como destaque decorativo */
 }
+/* Botão WhatsApp do menu: precisa vencer a regra .nav__links a */
+.nav__links a.btn-nav-wa,
+.nav__links a.btn-nav-wa:hover {
+  color: var(--white);
+  padding: 10px 22px;
+  border-bottom: none;
+}
 
 /* Hamburger (mobile) */
 .hamburger {
@@ -1272,6 +1279,7 @@ a    { text-decoration: none; color: inherit; }
   .nav__links li { border-bottom: 1px solid var(--cream-dark); }
   .nav__links li:last-child { border: none; margin-top: 12px; }
   .nav__links a { display: block; padding: 12px 0; }
+  .nav__links a.btn-nav-wa { display: inline-flex; padding: 12px 24px; }
   .hamburger { display: flex; }
   .header { position: relative; }
 
