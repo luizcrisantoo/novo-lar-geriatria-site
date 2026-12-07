@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /assets/js/
 
-Sitemap: https://novolargeriátrico.com.br/sitemap.xml
+Sitemap: https://novolargeriatrico.com.br/sitemap.xml

@@ -22,9 +22,9 @@ const SITE_CONFIG = {
   whatsapp: {
     number:  '5581996748011',
     display: '(81) 99674-8011',
-    defaultMessage: 'Olá! Gostaria de mais informações sobre o Novo Lar Geriátrico.',
-    visitMessage:   'Olá! Gostaria de agendar uma visita ao Novo Lar Geriátrico.',
-    quoteMessage:   'Olá! Gostaria de saber o valor das mensalidades do Novo Lar.',
+    defaultMessage: 'Olá! Vim pelo site e gostaria de mais informações sobre o Novo Lar Geriátrico.',
+    visitMessage:   'Olá! Vim pelo site e gostaria de agendar uma visita ao Novo Lar Geriátrico.',
+    quoteMessage:   'Olá! Vim pelo site e gostaria de saber o valor das mensalidades do Novo Lar.',
   },
 
   /* ── Endereço ─────────────────────────────────────────────────── */
