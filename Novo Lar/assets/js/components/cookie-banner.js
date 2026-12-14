@@ -1,25 +1,24 @@
 /**
  * components/cookie-banner.js — Banner de cookies / LGPD
  *
- * Exibe apenas uma vez (salva consentimento no localStorage).
- * Não coleta dados — apenas informa ao usuário.
+ * Pergunta uma vez ao visitante (consentimento salvo no localStorage).
+ * O resultado é repassado ao Google Analytics via Consent Mode v2
+ * (window.NovoLarAnalytics, definido em analytics.js).
  */
 
 const CookieBanner = (() => {
 
-  const STORAGE_KEY = 'novoLar_cookieConsent';
-
-  function hasConsented() {
-    return localStorage.getItem(STORAGE_KEY) === 'true';
+  function hasAnswered() {
+    return window.NovoLarAnalytics?.getConsent() != null;
   }
 
-  function accept() {
-    localStorage.setItem(STORAGE_KEY, 'true');
+  function answer(granted) {
+    window.NovoLarAnalytics?.setConsent(granted);
     document.getElementById('cookieBanner')?.remove();
   }
 
   function init() {
-    if (hasConsented()) return;
+    if (hasAnswered()) return;
 
     const banner = document.createElement('div');
     banner.id = 'cookieBanner';
@@ -27,25 +26,27 @@ const CookieBanner = (() => {
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Aviso de cookies e privacidade');
 
-    const privLink = window.SITE_CONFIG ? 'privacidade.html' : '#';
-
     banner.innerHTML = `
       <div class="cookie-banner__content">
         <p>
-          Usamos cookies para melhorar sua experiência. Ao continuar navegando,
-          você concorda com nossa
-          <a href="${privLink}" target="_blank" rel="noopener">Política de Privacidade</a>.
+          Usamos cookies de análise (Google Analytics) para entender como o site é usado
+          e melhorá-lo. Eles só são ativados se você aceitar. Saiba mais na nossa
+          <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
         </p>
         <div class="cookie-banner__actions">
+          <button class="cookie-banner__btn cookie-banner__btn--decline" id="cookieDecline">
+            Recusar
+          </button>
           <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">
-            Aceitar e continuar
+            Aceitar
           </button>
         </div>
       </div>
     `;
 
     document.body.appendChild(banner);
-    document.getElementById('cookieAccept').addEventListener('click', accept);
+    document.getElementById('cookieAccept').addEventListener('click', () => answer(true));
+    document.getElementById('cookieDecline').addEventListener('click', () => answer(false));
   }
 
   return { init };

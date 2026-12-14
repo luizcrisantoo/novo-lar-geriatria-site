@@ -1648,6 +1648,12 @@ a    { text-decoration: none; color: inherit; }
   color: var(--white);
 }
 .cookie-banner__btn--accept:hover { background: var(--gold-light); color: var(--text); }
+.cookie-banner__btn--decline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.cookie-banner__btn--decline:hover { background: rgba(255, 255, 255, 0.12); }
 
 
 /* --------------------------------------------------------------------------
